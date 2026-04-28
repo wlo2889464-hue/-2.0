@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>破解器</title>
+
+<style>
+body{
+    margin:0;
+    background:#0f1115;
+    font-family:Arial;
+    color:white;
+}
+
+.container{
+    max-width:420px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:#1a1f2a;
+    border-radius:20px;
+    text-align:center;
+    font-size:64px;
+    font-weight:bold;
+    padding:40px;
+    margin-bottom:20px;
+    cursor:pointer;
+}
+
+.btns{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+button{
+    background:#2a2f3a;
+    border:none;
+    color:white;
+    padding:15px;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#3a4152;
+}
+
+.log{
+    background:#0b0d10;
+    height:200px;
+    overflow:auto;
+    padding:10px;
+    border-radius:10px;
+    font-size:14px;
+    color:#8fb3ff;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="card" class="card">1111</div>
+
+<div class="btns" id="btns">
+<button onclick="start(1)">錯1</button>
+<button onclick="start(2)">錯2</button>
+<button onclick="start(3)">錯3</button>
+</div>
+
+<div class="log" id="log"></div>
+
+</div>
+
+<script>
+
+let path=[]
+let index=-1
+let log=[]
+
+function render(){
+
+let card=document.getElementById("card")
+let btns=document.getElementById("btns")
+let logBox=document.getElementById("log")
+
+card.innerText = index==-1 ? "1111" : path[index]
+
+logBox.innerHTML = log.join("<br>")
+
+if(index!=-1){
+    btns.style.display="none"
+}else{
+    btns.style.display="flex"
+}
+
+}
+
+card.onclick=function(){
+if(path.length>0) next()
+}
+
+function start(w){
+
+log.push("1111 → 錯"+w)
+
+if(w==1){
+path=["1112","1121","1211","2111"]
+}
+if(w==2){
+path=["1122","1212","1221"]
+}
+if(w==3){
+path=["2221","2212","2122","1222"]
+}
+
+index=0
+log.push(path[0])
+
+render()
+
+}
+
+function next(){
+
+index++
+
+if(index<path.length){
+log.push(path[index])
+}else{
+log.push("完成")
+}
+
+render()
+
+}
+
+render()
+
+</script>
+
+</body>
+</html>
